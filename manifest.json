@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Thumbnail Replacer",
+  "version": "1.0",
+  "description": "Replaces YouTube thumbnails with your own image.",
+  "permissions": ["activeTab", "scripting"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["images/minion.jpg"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}
